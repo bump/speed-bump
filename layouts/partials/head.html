@@ -24,3 +24,8 @@
   {{- end }}
   {{- /* Micro.blog's head: feeds, IndieAuth/Micropub links, favicon, custom.css (after ours, so user CSS wins), plug-in CSS/HTML. */}}
   {{ partial "microblog_head.html" . }}
+  {{- /* Speed Bump favicon. After microblog_head so these win over Micro.blog's avatar
+       icon (browsers use the last matching icon link). Identity file: static/favicon.svg. */}}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
