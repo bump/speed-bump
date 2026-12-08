@@ -1,0 +1,42 @@
+{{- /*
+  Sharing tags (Open Graph + Twitter/X cards) so links to bump.net unfurl with a
+  title, summary and picture in Bluesky, Mastodon, Slack, iMessage, X, Facebook...
+  Image: the post's first picture if it has one, otherwise static/images/share.png
+  (the site share card; source: design/share-card.html). Hugo 0.117-safe.
+*/ -}}
+{{- $isPost := and .IsPage (eq .Type "post") -}}
+{{- $title := .Title -}}
+{{- if .IsHome }}{{ $title = site.Title }}
+{{- else if and $isPost (not $title) }}{{ $title = printf "%s · %s" (site.Params.bump_wordmark | default site.Title) (.Date.Format "2 January 2006") }}
+{{- else if not $title }}{{ $title = site.Title }}{{ end -}}
+{{- $desc := site.Params.bump_tagline -}}
+{{- if not .IsHome }}{{ with (.Summary | plainify | htmlUnescape | replaceRE `^\s+|\s+$` "" | replaceRE `\s+` " " | truncate 200) }}{{ $desc = . }}{{ end }}{{ end -}}
+{{- $img := "images/share.png" | absURL -}}
+{{- $alt := printf "%s: %s" (site.Params.bump_wordmark | default site.Title) site.Params.bump_tagline -}}
+{{- if .IsPage -}}
+  {{- with findRESubmatch `<img[^>]+src="([^"]+)"` .Content 1 -}}
+    {{- $src := index (index . 0) 1 -}}
+    {{- if not (hasPrefix $src "data:") -}}
+      {{- if or (hasPrefix $src "http://") (hasPrefix $src "https://") }}{{ $img = $src }}{{ else }}{{ $img = strings.TrimPrefix "/" $src | absURL }}{{ end -}}
+      {{- $alt = "" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:image" content="{{ $img }}">
+  {{- if eq $img ("images/share.png" | absURL) }}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ $alt }}">
+  {{- end }}
+  {{- if $isPost }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+  {{- end }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="{{ $img }}">

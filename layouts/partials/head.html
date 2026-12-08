@@ -1,7 +1,7 @@
 {{- /* Everything in <head> except charset and <title> (those live in baseof so templates can override the title block). */ -}}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ with site.Params.author.name }}<meta name="author" content="{{ . }}">{{ end }}
-  {{ with (cond .IsHome site.Params.bump_tagline (.Summary | plainify | htmlUnescape | chomp | truncate 160)) }}<meta name="description" content="{{ . }}">{{ end }}
+  {{ with (cond .IsHome site.Params.bump_tagline (.Summary | plainify | htmlUnescape | replaceRE `^\s+|\s+$` "" | replaceRE `\s+` " " | truncate 160)) }}<meta name="description" content="{{ . }}">{{ end }}
   {{- /* Apply a saved light/dark choice before first paint (see js/theme-toggle.js). */}}
   <script>try{var t=localStorage.getItem("bump-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("bump-era")==="2003")document.documentElement.setAttribute("data-era","2003")}catch(e){}</script>
   {{- $v := site.Params.theme_seconds }}
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="{{ "css/area-posts.css" | relURL }}?{{ $v }}">
   <link rel="stylesheet" href="{{ "css/area-archives.css" | relURL }}?{{ $v }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- partial "site/opengraph.html" . }}
   {{- /* IndieWeb endpoints carried over from the old theme (legacy/layouts/partials/head.md).
        They come BEFORE microblog_head so they win endpoint discovery, as they did before.
        Turn off with params.bump_indieweb_links = false to fall back to Micro.blog's own endpoints. */}}

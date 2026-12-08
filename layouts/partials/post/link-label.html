@@ -2,6 +2,6 @@
 {{- with .Title -}}
   {{ . }}
 {{- else -}}
-  {{- $text := .Summary | plainify | htmlUnescape | trim " \n\t" -}}
+  {{- $text := .Summary | plainify | htmlUnescape | replaceRE `^\s+|\s+$` "" | replaceRE `\s+` " " -}}
   {{- with $text }}{{ . | truncate 70 }}{{ else }}{{ $.Date.Format "January 2, 2006" }}{{ end -}}
 {{- end -}}
