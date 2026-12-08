@@ -1,0 +1,8 @@
+{{- /* Area C. Order of sidebar boxes; each box is its own partial in partials/sidebar/. */ -}}
+<aside class="sidebar" aria-label="About this site">
+  {{ partial "sidebar/about.html" . }}
+  {{ partial "sidebar/currently.html" . }}
+  {{ partial "sidebar/linkbox.html" . }}
+  {{ partial "sidebar/picturebox.html" . }}
+  {{ partial "sidebar/archives.html" . }}
+</aside>

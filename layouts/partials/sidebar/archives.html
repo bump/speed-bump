@@ -1,0 +1,9 @@
+{{- /* Years with posts, newest first, linking to /archives/#y<year>. */ -}}
+<section class="sidebar__section" aria-labelledby="sb-archives">
+  <h2 class="display sidebar__heading" id="sb-archives"><a href="{{ "archives/" | relURL }}">Archives</a></h2>
+  <ul class="sidebar__inline-list">
+    {{ range (where site.RegularPages "Type" "post").GroupByDate "2006" }}
+      <li><a href="{{ "archives/" | relURL }}#y{{ .Key }}">{{ .Key }}</a></li>
+    {{ end }}
+  </ul>
+</section>

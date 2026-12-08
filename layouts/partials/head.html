@@ -1,0 +1,26 @@
+{{- /* Everything in <head> except charset and <title> (those live in baseof so templates can override the title block). */ -}}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ with site.Params.author.name }}<meta name="author" content="{{ . }}">{{ end }}
+  {{ with (cond .IsHome site.Params.bump_tagline (.Summary | plainify | htmlUnescape | chomp | truncate 160)) }}<meta name="description" content="{{ . }}">{{ end }}
+  {{- /* Apply a saved light/dark choice before first paint (see js/theme-toggle.js). */}}
+  <script>try{var t=localStorage.getItem("bump-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("bump-era")==="2003")document.documentElement.setAttribute("data-era","2003")}catch(e){}</script>
+  {{- $v := site.Params.theme_seconds }}
+  <link rel="stylesheet" href="{{ "css/tokens.css" | relURL }}?{{ $v }}">
+  <link rel="stylesheet" href="{{ "css/base.css" | relURL }}?{{ $v }}">
+  <link rel="stylesheet" href="{{ "css/area-chrome.css" | relURL }}?{{ $v }}">
+  <link rel="stylesheet" href="{{ "css/area-posts.css" | relURL }}?{{ $v }}">
+  <link rel="stylesheet" href="{{ "css/area-archives.css" | relURL }}?{{ $v }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- /* IndieWeb endpoints carried over from the old theme (legacy/layouts/partials/head.md).
+       They come BEFORE microblog_head so they win endpoint discovery, as they did before.
+       Turn off with params.bump_indieweb_links = false to fall back to Micro.blog's own endpoints. */}}
+  {{- if ne site.Params.bump_indieweb_links false }}
+  <link rel="me" href="https://micro.blog/bump">
+  <link rel="micropub" href="https://micro.blog/micropub">
+  <link rel="authorization_endpoint" href="https://indieauth.com/auth">
+  <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
+  <link rel="webmention" href="https://webmention.io/bump.net/webmention">
+  <link rel="pingback" href="https://webmention.io/bump.net/xmlrpc">
+  {{- end }}
+  {{- /* Micro.blog's head: feeds, IndieAuth/Micropub links, favicon, custom.css (after ours, so user CSS wins), plug-in CSS/HTML. */}}
+  {{ partial "microblog_head.html" . }}

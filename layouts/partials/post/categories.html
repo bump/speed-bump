@@ -1,0 +1,9 @@
+{{- /* Area A. Category links for a post. */ -}}
+{{- with .GetTerms "categories" -}}
+<div>
+  <h2 class="visually-hidden">Categories</h2>
+  <ul class="post__categories">
+    {{ range . }}<li><a class="p-category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+  </ul>
+</div>
+{{- end -}}

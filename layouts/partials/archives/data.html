@@ -1,0 +1,39 @@
+{{- /*
+  Area B. Everything the archive templates need, computed once per build:
+    partialCached "archives/data.html" . "bump-archives"
+  Returns a dict:
+    posts       all posts (Type "post"), newest first
+    years       posts grouped by year, newest first (PagesGroup, Key "2026")
+    counts      year (string) -> post count
+    first, last first and last year (int)
+    peak        busiest year (string)
+    monthMax    highest post count in any single month (for the bar charts)
+    yearPages   year (string) -> RelPermalink of a page that serves /archives/YYYY/
+                (any non-post page whose URL is /archives/YYYY/ or that sets
+                archive_year in its front matter). Empty if there are none.
+*/ -}}
+{{- $posts := where site.RegularPages "Type" "post" -}}
+{{- $years := $posts.GroupByDate "2006" -}}
+{{- $counts := dict -}}
+{{- $peak := "" -}}
+{{- $peakN := 0 -}}
+{{- $monthMax := 1 -}}
+{{- range $years -}}
+  {{- $n := len .Pages -}}
+  {{- $counts = merge $counts (dict .Key $n) -}}
+  {{- if gt $n $peakN }}{{ $peak = .Key }}{{ $peakN = $n }}{{ end -}}
+  {{- range .Pages.GroupByDate "1" -}}
+    {{- if gt (len .Pages) $monthMax }}{{ $monthMax = len .Pages }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $first := 0 -}}{{- $last := 0 -}}
+{{- with $years -}}
+  {{- $last = int (index . 0).Key -}}
+  {{- $first = int (index . (sub (len .) 1)).Key -}}
+{{- end -}}
+{{- $yearPages := dict -}}
+{{- range where site.RegularPages "Type" "ne" "post" -}}
+  {{- $y := partial "archives/year-of.html" . -}}
+  {{- if $y }}{{ $yearPages = merge $yearPages (dict $y .RelPermalink) }}{{ end -}}
+{{- end -}}
+{{- return (dict "posts" $posts "years" $years "counts" $counts "first" $first "last" $last "peak" $peak "monthMax" $monthMax "yearPages" $yearPages) -}}

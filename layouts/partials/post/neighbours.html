@@ -1,0 +1,30 @@
+{{- /*
+  Area A. Newer / older links under a single post, labelled with the neighbour's
+  title (or its date, for untitled micro-posts). Posts are in date order, so
+  .NextInSection is the newer post and .PrevInSection the older one.
+*/ -}}
+{{- $newer := .NextInSection -}}
+{{- $older := .PrevInSection -}}
+{{- if or $newer $older -}}
+<hr class="stripe-divider" aria-hidden="true">
+<nav aria-label="More posts">
+  <ul class="post-nav">
+    {{ with $newer }}
+    <li class="post-nav__item post-nav__item--newer">
+      <a class="post-nav__link" href="{{ .RelPermalink }}" rel="prev">
+        <span class="post-nav__label ui-label">← Newer</span>
+        <span class="post-nav__title">{{ partial "post/link-label.html" . }}</span>
+      </a>
+    </li>
+    {{ end }}
+    {{ with $older }}
+    <li class="post-nav__item post-nav__item--older">
+      <a class="post-nav__link" href="{{ .RelPermalink }}" rel="next">
+        <span class="post-nav__label ui-label">Older →</span>
+        <span class="post-nav__title">{{ partial "post/link-label.html" . }}</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</nav>
+{{- end -}}

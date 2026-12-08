@@ -1,0 +1,15 @@
+{{- /*
+  Area B. Two-column topic grid: every category with its post count, sorted
+  alphabetically ignoring case. Context: the taxonomy (site.Taxonomies.categories).
+  Renders nothing when there are no categories.
+  (Class names avoid .archive-topic-*, which the live custom.css still styles.)
+*/ -}}
+{{- with . -}}
+{{- $rows := slice -}}
+{{- range .Alphabetical }}{{ $rows = $rows | append (dict "k" (lower .Page.LinkTitle) "p" .Page "n" .Count) }}{{ end -}}
+<ul class="arc-topics">
+  {{- range sort $rows "k" }}
+  <li class="arc-topics__item"><a class="arc-topics__link" href="{{ .p.RelPermalink }}">{{ .p.LinkTitle }}</a><span class="arc-topics__count">{{ .n }}<span class="visually-hidden"> {{ cond (eq .n 1) "post" "posts" }}</span></span></li>
+  {{- end }}
+</ul>
+{{- end -}}

@@ -1,0 +1,24 @@
+{{- /*
+  Area C. Holiday Christmas tree in the masthead's bottom-left corner, standing
+  on the hazard stripe. Same switch as the footer truck's tree (params.bump_holiday):
+  "auto" = December in the visitor's browser, "on" = always, "off" = never.
+  Shown via the .masthead--holiday class on the <header> (area-chrome.css).
+*/ -}}
+{{- $mode := lower (printf "%v" (site.Params.bump_holiday | default "auto")) -}}
+{{- $off := in (slice "off" "false" "no" "0") $mode -}}
+{{- if not $off }}
+<svg class="masthead-tree" viewBox="18 -34 38 52" width="60" height="82" aria-hidden="true" focusable="false">
+  <rect class="bt-tree__trunk" x="34" y="6" width="6" height="12"/>
+  <polygon class="bt-tree__leaves" points="37,-24 25,-6 49,-6" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon class="bt-tree__leaves" points="37,-14 21,8 53,8" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon class="masthead-tree__star" points="37,-33 38.8,-28.5 43.5,-28.5 39.7,-25.6 41.2,-21 37,-23.8 32.8,-21 34.3,-25.6 30.5,-28.5 35.2,-28.5" stroke-width="1"/>
+  <circle class="bt-tree__ball bt-tree__ball--1" cx="33" cy="-9" r="2.2"/>
+  <circle class="bt-tree__ball bt-tree__ball--2" cx="42" cy="-4" r="2.2"/>
+  <circle class="bt-tree__ball bt-tree__ball--4" cx="29" cy="3" r="2.2"/>
+  <circle class="bt-tree__ball bt-tree__ball--1" cx="45" cy="4" r="2.2"/>
+  <circle class="bt-tree__ball bt-tree__ball--4" cx="37" cy="-1" r="2.2"/>
+</svg>
+{{- if not (in (slice "on" "true" "yes" "1") $mode) }}
+<script>(function(){try{if(new Date().getMonth()===11){var h=document.querySelector(".masthead");if(h)h.classList.add("masthead--holiday")}}catch(e){}})();</script>
+{{- end }}
+{{- end }}

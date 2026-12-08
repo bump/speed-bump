@@ -1,0 +1,17 @@
+{{- /* Area A. Home: 20 posts per page, /page/2/ etc. */ -}}
+{{ define "title" }}
+  {{- $pager := .Paginate (where site.RegularPages "Type" "post") 20 -}}
+  {{ site.Title }}{{ if gt $pager.PageNumber 1 }} · Page {{ $pager.PageNumber }}{{ end }}
+{{- end }}
+{{ define "main" }}
+  {{- /* Same arguments as in "title" above, or Hugo refuses to paginate twice. */ -}}
+  {{- $pager := .Paginate (where site.RegularPages "Type" "post") 20 -}}
+  <h1 class="visually-hidden">{{ if gt $pager.PageNumber 1 }}{{ site.Title }}: page {{ $pager.PageNumber }}{{ else }}Latest posts{{ end }}</h1>
+  <div class="h-feed post-list">
+    {{ range $i, $p := $pager.Pages }}
+      {{ if $i }}<hr class="stripe-divider" aria-hidden="true">{{ end }}
+      {{ partial "post/item.html" $p }}
+    {{ end }}
+  </div>
+  {{ partial "post/pagination.html" $pager }}
+{{ end }}

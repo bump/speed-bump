@@ -1,0 +1,16 @@
+{{- /*
+  Area A. Date badge for a post.
+  dict: page (required), short (bool: untitled micro-post styling), time (bool: add the time, single post page).
+  For untitled posts in lists the date doubles as the permalink.
+*/ -}}
+{{- $p := .page -}}
+{{- $iso := $p.Date.Format "2006-01-02T15:04:05-07:00" -}}
+{{- $label := $p.Date.Format "January 2, 2006" -}}
+{{- if .time }}{{ $label = printf "%s · %s" $label ($p.Date.Format "3:04 PM") }}{{ end -}}
+<div class="post__meta">
+  {{ if .short }}
+    <a class="badge badge--outline ui-label u-url" href="{{ $p.RelPermalink }}"><time class="dt-published" datetime="{{ $iso }}">{{ $label }}</time> · Short post</a>
+  {{ else }}
+    <time class="badge ui-label dt-published" datetime="{{ $iso }}">{{ $label }}</time>
+  {{ end }}
+</div>

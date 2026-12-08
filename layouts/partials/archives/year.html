@@ -1,0 +1,54 @@
+{{- /*
+  Area B. One year of posts: /archives/YYYY/. Context: dict "page" "year".
+  Months run January to December (like the live site), each with the anchor
+  #month-YYYY (e.g. #december-2026) that the live site links to.
+*/ -}}
+{{- $d := partialCached "archives/data.html" .page "bump-archives" -}}
+{{- $y := string .year -}}
+{{- $g := where $d.years "Key" $y -}}
+{{- $prev := "" }}{{ $next := "" -}}
+{{- range $i, $e := $d.years -}}
+  {{- if eq $e.Key $y -}}
+    {{- if gt $i 0 }}{{ $next = (index $d.years (sub $i 1)).Key }}{{ end -}}
+    {{- if lt (add $i 1) (len $d.years) }}{{ $prev = (index $d.years (add $i 1)).Key }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- define "partials/archives/year-pager.html" -}}
+<nav class="arc-pager" aria-label="Other years">
+  {{- with .prev }}<a class="arc-pager__link arc-pager__link--prev" href="{{ partial "archives/year-href.html" (dict "year" .) }}"><span aria-hidden="true">&larr;</span> {{ . }}</a>{{ end }}
+  <a class="arc-pager__link arc-pager__link--all" href="{{ "archives/" | relURL }}">All years</a>
+  {{- with .next }}<a class="arc-pager__link arc-pager__link--next" href="{{ partial "archives/year-href.html" (dict "year" .) }}">{{ . }} <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</nav>
+{{- end -}}
+<section class="page arc-yearpage">
+  <p class="ui-label arc-crumb"><a class="touch" href="{{ "archives/" | relURL }}">Archives</a> <span aria-hidden="true">/</span> Year</p>
+  <h1 class="display page-title arc-yearpage__title">{{ $y }}</h1>
+  {{- with $g }}
+  {{- $pages := (index . 0).Pages }}
+  {{- $titled := where $pages "Title" "!=" "" }}
+  <p class="page__intro">{{ len $pages }} {{ cond (eq (len $pages) 1) "post" "posts" }}, {{ len $titled }} with a title.</p>
+  {{- $by := dict }}
+  {{- range $pages.GroupByDate "January" }}{{ $by = merge $by (dict .Key (len .Pages)) }}{{ end }}
+  <ul class="arc-chips" aria-label="Months">
+    {{- range seq 12 }}
+    {{- $m := (time (printf "%s-%02d-01" $y .)).Format "January" }}
+    {{- with index $by $m }}<li><a class="arc-chip" href="#{{ lower $m }}-{{ $y }}">{{ slicestr $m 0 3 }} <span class="arc-chip__count">{{ . }}</span></a></li>
+    {{- else }}<li><span class="arc-chip arc-chip--empty">{{ slicestr $m 0 3 }}</span></li>{{ end }}
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="page__intro">No posts in {{ $y }}. Road closed.</p>
+  {{- end }}
+  {{ partial "archives/year-pager.html" (dict "prev" $prev "next" $next) }}
+</section>
+{{- with $g }}
+{{- range (index . 0).Pages.GroupByDate "January" "asc" }}
+<hr class="stripe-divider" aria-hidden="true">
+<section class="arc-month" aria-labelledby="{{ lower .Key }}-{{ $y }}">
+  <h2 class="display arc-month__title" id="{{ lower .Key }}-{{ $y }}">{{ .Key }} <span class="arc-month__count">{{ len .Pages }}</span></h2>
+  {{ partial "archives/list.html" .Pages.ByDate }}
+</section>
+{{- end }}
+<hr class="stripe-divider" aria-hidden="true">
+{{ partial "archives/year-pager.html" (dict "prev" $prev "next" $next) }}
+{{- end }}

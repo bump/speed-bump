@@ -1,0 +1,27 @@
+{{- /* Area B. Category pages (/categories/<slug>/) and any other list. Grouped by year, like the archive. */ -}}
+{{ define "main" }}
+{{- $years := .Pages.GroupByDate "2006" -}}
+<section class="page arc-term">
+  <p class="ui-label arc-crumb"><a class="touch" href="{{ "archives/" | relURL }}">Archives</a> <span aria-hidden="true">/</span>
+    {{- if eq .Kind "term" }} <a class="touch" href="{{ "categories/" | relURL }}">Topic</a>{{ else }} Section{{ end }}</p>
+  <h1 class="display page-title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- with .Pages }}
+  <p class="page__intro">{{ len . }} {{ cond (eq (len .) 1) "post" "posts" }}{{ if gt (len $years) 1 }}, {{ (index $years (sub (len $years) 1)).Key }} to {{ (index $years 0).Key }}{{ end }}.</p>
+  {{- if gt (len $years) 3 }}
+  <ul class="arc-chips" aria-label="Jump to a year">
+    {{- range $years }}<li><a class="arc-chip" href="#y{{ .Key }}">{{ .Key }} <span class="arc-chip__count">{{ len .Pages }}</span></a></li>{{ end }}
+  </ul>
+  {{- end }}
+  {{- else }}
+  <p class="page__intro">No posts here yet.</p>
+  {{- end }}
+</section>
+{{- range $years }}
+<hr class="stripe-divider" aria-hidden="true">
+<section class="arc-month" aria-labelledby="y{{ .Key }}">
+  <h2 class="display arc-month__title" id="y{{ .Key }}">{{ .Key }} <span class="arc-month__count">{{ len .Pages }}</span></h2>
+  {{ partial "archives/list.html" .Pages }}
+</section>
+{{- end }}
+{{ end }}

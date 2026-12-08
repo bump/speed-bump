@@ -1,0 +1,10 @@
+{{- /* Area B. A compact date + title list. Receives a page collection. Untitled posts show a short excerpt. */ -}}
+<ol class="arc-list">
+  {{- range . }}
+  {{- $url := .RelPermalink }}
+  <li class="arc-list__item"><time class="arc-list__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+    {{- with .Title }}<a class="arc-list__link" href="{{ $url }}">{{ . }}</a>
+    {{- else }}{{ $t := trim (.Plain | htmlUnescape | replaceRE `\s+` " ") " " }}<a class="arc-list__link arc-list__link--untitled" href="{{ $url }}">{{ with $t }}{{ truncate 80 . }}{{ else }}[Photo]{{ end }}</a>{{ end -}}
+  </li>
+  {{- end }}
+</ol>

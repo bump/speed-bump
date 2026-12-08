@@ -1,0 +1,8 @@
+{{- /* Area A. Receives a Paginator. Buttons first (as in the HomeC mockup), page status after. */ -}}
+{{- if or .HasPrev .HasNext -}}
+<nav class="pagination" aria-label="Pagination">
+  {{ with .Prev }}<a class="button" href="{{ .URL }}" rel="prev">← Newer posts</a>{{ end }}
+  {{ with .Next }}<a class="button" href="{{ .URL }}" rel="next">Older posts →</a>{{ end }}
+  <span class="pagination__status">Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+</nav>
+{{- end -}}

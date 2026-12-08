@@ -1,0 +1,145 @@
+/*
+ * Bump identity tokens: direction C, "Speed bump".
+ *
+ * THIS FILE IS THE IDENTITY. Every colour, font, stripe and radius the theme
+ * uses is defined here (plus the mark in layouts/partials/logo.html).
+ * A rebrand = replace this file + logo.html. No other file should contain
+ * a hex colour, a font name or a gradient.
+ *
+ * Contrast rule: accent yellow is only ever used as TEXT on the black
+ * surfaces (--bar-bg, --sidebar-bg). On light surfaces yellow is a fill
+ * (badges, masthead) with black text on top, or a decoration (underlines).
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+:root {
+  /* ---- Raw palette (only referenced inside this file) ---- */
+  --_yellow: #F5C518;
+  --_black: #17171A;
+  --_paper: #FAFAF7;
+  --_paper-panel: #EFEDE6;
+  --_paper-muted: #5C5A55;
+  --_night: #0E0E10;
+  --_night-panel: #1E1E22;
+  --_night-muted: #A6A39B;
+  --_bone: #F3F1EA;
+  --_ash: #B5B2AA;
+
+  /* ---- Fonts ---- */
+  --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-ui: "Archivo", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display-case: uppercase;
+  --display-tracking: 0.01em;
+  --ui-case: uppercase;
+  --ui-tracking: 0.08em;
+
+  /* ---- Radii and rules ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --border-thick: 3px;
+  --border-med: 2px;
+
+  /* ---- Fixed chrome (same in light and dark) ---- */
+  --accent: var(--_yellow);          /* fills; text only on --bar-bg / --sidebar-bg */
+  --accent-ink: var(--_black);       /* text on --accent */
+  --masthead-bg: var(--_yellow);
+  --masthead-ink: var(--_black);
+  --bar-bg: var(--_black);           /* nav + footer */
+  --bar-ink: var(--_bone);
+  --bar-muted: var(--_ash);
+  --bar-accent: var(--_yellow);
+  --sidebar-bg: var(--_black);
+  --sidebar-ink: var(--_bone);
+  --sidebar-muted: var(--_ash);
+  --sidebar-heading: var(--_yellow);
+  --link-decoration: var(--_yellow);
+  --focus-ring: var(--_yellow);
+  --focus-ring-inner: var(--_black);
+
+  /* ---- Stripes ---- */
+  --stripe-hazard: repeating-linear-gradient(-45deg, var(--_black) 0 14px, var(--_yellow) 14px 28px);
+  --stripe-hazard-height: 16px;
+  --stripe-divider-height: 8px;
+
+  /* ---- Mark colours (used by partials/logo.html) ---- */
+  --logo-sign: var(--_yellow);
+  --logo-line: var(--_black);
+
+  /* ---- Holiday (footer truck tree, December) ---- */
+  --holiday-tree: #1F7A3A;
+  --holiday-trunk: #6B4423;
+  --holiday-ornament: #E0245E;
+  --holiday-ornament-alt: #1D9BF0;
+
+  /* ---- Page surface (light) ---- */
+  color-scheme: light;
+  --bg: var(--_paper);
+  --ink: var(--_black);
+  --muted: var(--_paper-muted);
+  --panel: var(--_paper-panel);
+  --stripe-divider: repeating-linear-gradient(-45deg, var(--ink) 0 8px, transparent 8px 16px);
+}
+
+/* Dark surface: values only. Applied by OS preference unless the reader
+   picked light with the toggle, or forced with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: var(--_night);
+    --ink: var(--_bone);
+    --muted: var(--_night-muted);
+    --panel: var(--_night-panel);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--_night);
+  --ink: var(--_bone);
+  --muted: var(--_night-muted);
+  --panel: var(--_night-panel);
+}
+
+/* ---- Easter egg: "2003 mode" (js/era-2003.js sets <html data-era="2003">) ----
+   The original 2003 bump.net palette, as restored by the old "Bump 2003 Redux"
+   theme (legacy/style-css.md): black panels, lime accents, Georgia, Roboto Mono,
+   a spaced pixel-font BUMP. Text on the grey page is lifted a little from the
+   original to keep 4.5:1 contrast. Specificity beats the dark-mode rules above. */
+:root:root[data-era="2003"] {
+  color-scheme: dark;
+  --_lime: #66CC33;
+  --_soot: #0A0A0A;
+  --bg: #333333;
+  --ink: #CCCCCC;
+  --muted: #A3A3A3;
+  --panel: var(--_soot);
+  --accent: var(--_lime);
+  --accent-ink: var(--_soot);
+  --masthead-bg: #2E2E2E;
+  --masthead-ink: #D8D8D8;
+  --bar-bg: var(--_soot);
+  --bar-ink: #CCCCCC;
+  --bar-muted: #A3A3A3;
+  --bar-accent: var(--_lime);
+  --sidebar-bg: var(--_soot);
+  --sidebar-ink: #CCCCCC;
+  --sidebar-muted: #A3A3A3;
+  --sidebar-heading: var(--_lime);
+  --link-decoration: var(--_lime);
+  --focus-ring: var(--_lime);
+  --focus-ring-inner: var(--_soot);
+  --logo-sign: var(--_lime);
+  --logo-line: var(--_soot);
+  --font-display: "Pixelify Sans", "Courier New", monospace;
+  --font-ui: "Roboto Mono", "Courier New", monospace;
+  --font-body: Georgia, "Times New Roman", serif;
+  --display-tracking: 0.12em;
+  --stripe-hazard: linear-gradient(var(--_lime), var(--_lime));
+  --stripe-hazard-height: 2px;
+  --stripe-divider: linear-gradient(#1A1A1A, #1A1A1A);
+  --stripe-divider-height: 1px;
+}

@@ -1,0 +1,37 @@
+{{- /*
+  Shared skeleton. Owned by nobody in particular: change with care.
+  Blocks a template may override: "main" (required), "title", "nav" (to mark a different nav item active).
+  Area partials: site/* (C), post/* (A), archives/* (B).
+  "microblog_head.html" and "custom_footer.html" are supplied by Micro.blog
+  (theme-blank); exampleSite/ has local stand-ins for preview.
+*/ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ block "title" . }}{{ partial "title.html" . }}{{ end }}</title>
+  {{ partial "head.html" . }}
+</head>
+<body class="kind-{{ .Kind }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "site/masthead.html" . }}
+  {{ block "nav" . }}{{ partial "site/nav.html" (dict "page" . "active" .RelPermalink) }}{{ end }}
+  <div class="wrap layout">
+    <main id="main" class="layout__main" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <div class="layout__aside">
+      {{ partial "site/sidebar.html" . }}
+    </div>
+  </div>
+  {{ partial "site/footer.html" . }}
+  {{ partial "custom_footer.html" . }}
+  <script src="{{ "js/theme-toggle.js" | relURL }}?{{ site.Params.theme_seconds }}" defer></script>
+  {{- if ne site.Params.bump_easter_egg false }}
+  <script src="{{ "js/era-2003.js" | relURL }}?{{ site.Params.theme_seconds }}" defer></script>
+  {{- end }}
+  {{ range site.Params.plugins_js }}
+  <script src="{{ . }}"></script>
+  {{ end }}
+</body>
+</html>

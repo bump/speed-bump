@@ -1,0 +1,14 @@
+{{- /* Area C. Big yellow road-sign masthead + hazard stripe. */ -}}
+{{- $hmode := lower (printf "%v" (site.Params.bump_holiday | default "auto")) -}}
+<header class="masthead{{ if in (slice "on" "true" "yes" "1") $hmode }} masthead--holiday{{ end }}">
+  <div class="wrap masthead__inner">
+    {{ partial "logo.html" (dict "class" "masthead__logo") }}
+    <div class="masthead__text">
+      {{ $tag := cond .IsHome "h1" "p" }}
+      {{ printf "<%s class=\"display masthead__title\">" $tag | safeHTML }}<a href="{{ "/" | relURL }}" rel="home">{{ site.Params.bump_wordmark | default site.Title }}</a>{{ printf "</%s>" $tag | safeHTML }}
+      {{ with site.Params.bump_tagline }}<p class="masthead__tagline">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+  {{ partial "site/masthead-tree.html" . }}
+  <div class="stripe-hazard" aria-hidden="true"></div>
+</header>

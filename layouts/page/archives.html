@@ -1,0 +1,15 @@
+{{- /*
+  Area B. The /archives/ hub, as a Micro.blog page layout: the live /archives/
+  is a Micro.blog Page with `layout: archives`. Any page text is shown as an intro.
+  A page with this layout whose URL is /archives/YYYY/ (or with archive_year)
+  renders that year's archive instead, so per-year pages can use it too.
+*/ -}}
+{{ define "main" }}
+{{- $year := partial "archives/year-of.html" . -}}
+{{- if $year -}}
+  {{ partial "archives/year.html" (dict "page" . "year" $year) }}
+{{- else -}}
+  {{ partial "archives/hub.html" . }}
+{{- end -}}
+{{ end }}
+{{ define "title" }}{{ with partial "archives/year-of.html" . }}{{ . }} · Archives{{ else }}Archives{{ end }} · {{ site.Title }}{{ end }}

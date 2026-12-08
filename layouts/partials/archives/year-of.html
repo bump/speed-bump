@@ -1,0 +1,7 @@
+{{- /* Area B. Returns the archive year (string) a page serves, or "". Front matter archive_year (or year) wins, else a URL of /archives/YYYY/. */ -}}
+{{- $y := "" -}}
+{{- with or .Params.archive_year .Params.year }}{{ $y = string . }}{{ end -}}
+{{- if not $y -}}
+  {{- with findRE `^/archives/(\d{4})/?$` .RelPermalink 1 }}{{ $y = substr (index . 0) 10 4 }}{{ end -}}
+{{- end -}}
+{{- return $y -}}

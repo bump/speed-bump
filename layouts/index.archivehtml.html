@@ -1,0 +1,4 @@
+{{- /* Area B. Micro.blog's built-in /archive/ (ArchiveHTML output format): every post on one page. */ -}}
+{{ define "main" }}{{ partial "archives/page.html" . }}{{ end }}
+{{ define "title" }}Every post · Archives · {{ site.Title }}{{ end }}
+{{ define "nav" }}{{ partial "site/nav.html" (dict "page" . "active" "/archives/") }}{{ end }}

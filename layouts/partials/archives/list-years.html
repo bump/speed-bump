@@ -1,0 +1,10 @@
+{{- /* Area B. Like list.html but the date includes the year (for mixed-year lists such as On this day). */ -}}
+<ol class="arc-list arc-list--years">
+  {{- range . }}
+  {{- $url := .RelPermalink }}
+  <li class="arc-list__item"><time class="arc-list__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006" }}</time>
+    {{- with .Title }}<a class="arc-list__link" href="{{ $url }}">{{ . }}</a>
+    {{- else }}{{ $t := trim (.Plain | htmlUnescape | replaceRE `\s+` " ") " " }}<a class="arc-list__link arc-list__link--untitled" href="{{ $url }}">{{ with $t }}{{ truncate 80 . }}{{ else }}[Photo]{{ end }}</a>{{ end -}}
+  </li>
+  {{- end }}
+</ol>

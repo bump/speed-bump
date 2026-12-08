@@ -1,0 +1,8 @@
+<section class="sidebar__section" aria-labelledby="sb-about">
+  <h2 class="display sidebar__heading" id="sb-about">About</h2>
+  <div>
+    {{ with site.Params.bump_about }}{{ . | markdownify }}{{ end }}
+    {{ with site.Params.bump_since }} {{ . }}{{ end }}<span class="bump-cursor" aria-hidden="true"></span>
+  </div>
+  <p><a class="touch" href="{{ "about/" | relURL }}">About page →</a></p>
+</section>

@@ -1,0 +1,15 @@
+{{- /*
+  Area B. Page layout for one year's archive (layout: archive-year), e.g. a
+  Micro.blog page at /archives/2026/ with front matter `year: 2026`.
+  page/archives.html does the same when the URL is /archives/YYYY/; this
+  name just makes the intent explicit. Falls back to the URL if no year is set.
+*/ -}}
+{{ define "main" }}
+{{- $year := partial "archives/year-of.html" . -}}
+{{- if $year -}}
+  {{ partial "archives/year.html" (dict "page" . "year" $year) }}
+{{- else -}}
+  {{ partial "archives/hub.html" . }}
+{{- end -}}
+{{ end }}
+{{ define "title" }}{{ with partial "archives/year-of.html" . }}{{ . }} · Archives{{ else }}Archives{{ end }} · {{ site.Title }}{{ end }}

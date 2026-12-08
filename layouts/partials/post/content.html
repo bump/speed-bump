@@ -1,0 +1,16 @@
+{{- /*
+  Area A. Tidies a post's rendered HTML (string in, string out; use with `partial ... | safeHTML`).
+  Real bump.net posts go back to 1997 and carry crusty markup:
+  - empty paragraphs (<p></p>, <p>&nbsp;</p>, <p><br></p>) left by old editors and WordPress blocks;
+  - WordPress block comments (<!-- wp:paragraph -->);
+  - 2006-2007 Flash embeds (<object><embed src="...swf">), which no browser plays any more.
+    YouTube ones become a normal YouTube iframe; other Flash players get a short note.
+  Hugo 0.117 safe: replaceRE with RE2 syntax only.
+*/ -}}
+{{- $html := . -}}
+{{- $html = replaceRE `<!--\s*/?wp:[^>]*-->\s*` "" $html -}}
+{{- $html = replaceRE `<p(?:\s[^>]*)?>(?:\s|&nbsp;|\x{00A0}|<br\s*/?>)*</p>\s*` "" $html -}}
+{{- $html = replaceRE `<embed[^>]*?src="[^"]*youtube\.com/v/([\w-]+)[^"]*"[^>]*>(?:\s*</embed>)?` `<iframe class="embed-video" src="https://www.youtube.com/embed/${1}" title="YouTube video" allowfullscreen></iframe>` $html -}}
+{{- $html = replaceRE `<embed[^>]*\.swf[^>]*>(?:\s*</embed>)?` `<span class="embed-gone">[Flash video, no longer playable]</span>` $html -}}
+{{- $html = replaceRE `</?object[^>]*>|<param[^>]*>(?:\s*</param>)?` "" $html -}}
+{{- return $html -}}

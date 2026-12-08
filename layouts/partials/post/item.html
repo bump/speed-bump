@@ -1,0 +1,6 @@
+{{- /* Area A. One post in a list. Titled and untitled posts get different treatments. */ -}}
+{{- if .Title -}}
+  {{ partial "post/titled.html" . }}
+{{- else -}}
+  {{ partial "post/untitled.html" . }}
+{{- end -}}

@@ -1,0 +1,8 @@
+{{- /* Default <title> text. Override per template with {{ define "title" }}. */ -}}
+{{- if .IsHome -}}
+  {{ site.Title }}
+{{- else if .Title -}}
+  {{ .Title }} · {{ site.Title }}
+{{- else -}}
+  {{ .Summary | plainify | htmlUnescape | truncate 60 }} · {{ site.Title }}
+{{- end -}}

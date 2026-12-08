@@ -1,0 +1,8 @@
+{{- with site.Params.bump_link_box -}}
+<section class="sidebar__section" aria-labelledby="sb-links">
+  <h2 class="display sidebar__heading" id="sb-links">Link Box</h2>
+  <ul class="sidebar__list">
+    {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+  </ul>
+</section>
+{{- end -}}

@@ -1,0 +1,11 @@
+{{- /*
+  Area B. Twelve tiny month bars for one year. Context: dict "pages" (one year's
+  posts) "max" (busiest month, site-wide). Square-root scale so quiet years
+  still show a shape next to the 2000s peak. Decorative.
+*/ -}}
+{{- $by := dict -}}
+{{- range .pages.GroupByDate "1" }}{{ $by = merge $by (dict .Key (len .Pages)) }}{{ end -}}
+{{- $root := math.Sqrt .max -}}
+<span class="arc-bars" aria-hidden="true">
+  {{- range seq 12 }}{{ $n := index $by (string .) | default 0 }}<i style="--h:{{ if $n }}{{ add 6 (int (div (mul 94 (math.Sqrt $n)) $root)) }}{{ else }}0{{ end }}%"></i>{{ end -}}
+</span>

@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0",
+  "title": "Bump (Speed bump)",
+  "description": "Custom theme for bump.net: road-sign masthead, long-form reading, and a sidebar with About, Currently, Link Box, Picture Box and Archives.",
+  "fields": [
+    {
+      "field": "params.bump_wordmark",
+      "label": "Masthead wordmark (big text next to the sign)"
+    },
+    {
+      "field": "params.bump_tagline",
+      "label": "Masthead tagline"
+    },
+    {
+      "field": "params.bump_about",
+      "label": "Sidebar About blurb (Markdown)",
+      "type": "markdown"
+    },
+    {
+      "field": "params.bump_since",
+      "label": "Started (shown after the About blurb)"
+    },
+    {
+      "field": "params.bump_reading",
+      "label": "Currently: Reading"
+    },
+    {
+      "field": "params.bump_notebook",
+      "label": "Currently: Notebook"
+    },
+    {
+      "field": "params.bump_listening",
+      "label": "Currently: Listening"
+    },
+    {
+      "field": "params.bump_link_box",
+      "label": "Link Box: JSON list of {\"name\": \"…\", \"url\": \"…\"}",
+      "type": "json"
+    },
+    {
+      "field": "params.bump_picture_box",
+      "label": "Picture Box: JSON {\"src\": \"…\", \"alt\": \"…\", \"caption\": \"…\", \"link\": \"…\"}. Leave src empty to use the latest photo post.",
+      "type": "json"
+    },
+    {
+      "field": "params.bump_copyright",
+      "label": "Footer copyright line"
+    },
+    {
+      "field": "params.bump_holiday",
+      "label": "Holiday truck: auto (tree in December, by the visitor's date), on, or off"
+    }
+  ]
+}

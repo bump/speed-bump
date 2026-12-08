@@ -1,0 +1,93 @@
+{{- /*
+  Area B. /archives/ : the hub. Context: the archives page (page/archives.html). Small on purpose (no post lists):
+  stats strip, a tile per year 1997 to now (gap years shown as closed road),
+  months for the three most recent years, on this day, a lucky dip, topics.
+  Year tiles keep the ids y1997... so /archives/#y2003 links still land.
+  Year links go to /archives/YYYY/ when such a page exists, else /archive/#yYYYY.
+*/ -}}
+{{- $d := partialCached "archives/data.html" . "bump-archives" -}}
+{{- $posts := $d.posts -}}
+<section class="page arc-hub">
+  <h1 class="display page-title">Archives</h1>
+  {{- with .Content }}<div class="prose arc-hub__intro">{{ . }}</div>{{ end }}
+  {{- with $posts }}
+  {{- $oldest := index . (sub (len .) 1) }}
+  <dl class="arc-stats">
+    <div class="arc-stats__item"><dt class="arc-stats__label">Posts</dt><dd class="arc-stats__value">{{ lang.FormatNumber 0 (len .) }}</dd></div>
+    <div class="arc-stats__item"><dt class="arc-stats__label">Years</dt><dd class="arc-stats__value">{{ add (sub $d.last $d.first) 1 }}</dd></div>
+    <div class="arc-stats__item"><dt class="arc-stats__label">First post</dt><dd class="arc-stats__value arc-stats__value--date"><a href="{{ $oldest.RelPermalink }}"><time datetime="{{ $oldest.Date.Format "2006-01-02" }}">{{ $oldest.Date.Format "Jan 2, 2006" }}</time></a></dd></div>
+  </dl>
+  {{- else }}
+  <p class="page__intro">Nothing here yet.</p>
+  {{- end }}
+</section>
+
+{{- with $d.years }}
+<section class="arc-section" aria-labelledby="arc-by-year">
+  <h2 class="ui-label arc-section__label" id="arc-by-year">By year</h2>
+  <ol class="arc-years">
+    {{- range seq $d.last $d.first }}
+    {{- $y := string . }}
+    {{- $n := index $d.counts $y | default 0 }}
+    {{- if $n }}
+    {{- $g := index (where $d.years "Key" $y) 0 }}
+    <li class="arc-year{{ if eq $y $d.peak }} arc-year--peak{{ end }}" id="y{{ $y }}">
+      <a class="arc-year__link" href="{{ partial "archives/year-href.html" (dict "year" $y) }}">
+        <span class="display arc-year__num">{{ $y }}</span>
+        <span class="arc-year__count">{{ $n }} {{ cond (eq $n 1) "post" "posts" }}{{ if eq $y $d.peak }}<span class="arc-year__peak"> · busiest</span>{{ end }}</span>
+        {{ partial "archives/bars.html" (dict "pages" $g.Pages "max" $d.monthMax) }}
+      </a>
+    </li>
+    {{- else }}
+    <li class="arc-year arc-year--gap" id="y{{ $y }}">
+      <span class="display arc-year__num">{{ $y }}</span>
+      <span class="arc-year__count">Road closed</span>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ol>
+</section>
+
+<section class="arc-section" aria-labelledby="arc-recent">
+  <h2 class="ui-label arc-section__label" id="arc-recent">Recent months</h2>
+  {{- range first 3 $d.years }}
+  {{- $y := .Key }}
+  {{- $base := partial "archives/year-href.html" (dict "year" $y) }}
+  {{- $base = index (split $base "#") 0 }}
+  <div class="arc-months">
+    <h3 class="display arc-months__year"><a href="{{ partial "archives/year-href.html" (dict "year" $y) }}">{{ $y }}</a></h3>
+    <ul class="arc-chips">
+      {{- range .Pages.GroupByDate "January" "asc" }}
+      <li><a class="arc-chip" href="{{ $base }}#{{ lower .Key }}-{{ $y }}">{{ slicestr .Key 0 3 }} <span class="arc-chip__count">{{ len .Pages }}</span></a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+
+{{- with $posts }}
+{{- $md := now.Format "01-02" }}
+{{- $today := slice }}
+{{- range . }}{{ if and (eq (.Date.Format "01-02") $md) (lt .Date.Year now.Year) }}{{ $today = $today | append . }}{{ end }}{{ end }}
+<section class="arc-section arc-detour" aria-labelledby="arc-detour">
+  <h2 class="ui-label arc-section__label" id="arc-detour">Detour</h2>
+  {{- with $today }}
+  <h3 class="display arc-detour__title">On this day, {{ now.Format "January 2" }}</h3>
+  {{ partial "archives/list-years.html" (first 8 .) }}
+  {{- end }}
+  {{- $lucky := index (shuffle .) 0 }}
+  <p class="arc-detour__lucky"><a class="button" href="{{ $lucky.RelPermalink }}">Lucky dip: a random post</a> <span class="arc-detour__note">from {{ $lucky.Date.Format "January 2006" }}. Picked when the site was last built.</span></p>
+</section>
+{{- end }}
+
+{{- with site.Taxonomies.categories }}
+<section class="arc-section" aria-labelledby="arc-topics">
+  <h2 class="ui-label arc-section__label" id="arc-topics">By topic</h2>
+  {{ partial "archives/categories.html" . }}
+</section>
+{{- end }}
+
+{{- with $posts }}
+<p class="arc-everything"><a class="touch" href="{{ "archive/" | relURL }}">Every post on one page</a></p>
+{{- end }}

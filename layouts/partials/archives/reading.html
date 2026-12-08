@@ -1,0 +1,28 @@
+{{- /*
+  Area B. A standalone page (About etc.) as a long-form reading page, or, when
+  the page serves /archives/YYYY/ (URL, or year / archive_year front matter),
+  that year's archive. Used by page/single.html (Hugo 0.117 picks it for
+  Type "page") and _default/single.html (newer Hugo falls back to it).
+*/ -}}
+{{- $year := partial "archives/year-of.html" . -}}
+{{- if $year -}}
+  {{ partial "archives/year.html" (dict "page" . "year" $year) }}
+{{- else if eq (strings.TrimSuffix "/" .RelPermalink) "/archives" -}}
+  {{- /* Safety net: the /archives page renders the hub even if Micro.blog
+       doesn't pass `layout: archives` through to it. */ -}}
+  {{ partial "archives/hub.html" . }}
+{{- else -}}
+<article class="page arc-read h-entry">
+  <header class="arc-read__head">
+    {{ with .Title }}<h1 class="display page-title p-name">{{ . }}</h1>{{ end }}
+    {{- with .Description }}<p class="arc-read__dek p-summary">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose arc-read__body e-content">
+    {{ .Content }}
+  </div>
+  <footer class="arc-read__foot">
+    <hr class="stripe-divider" aria-hidden="true">
+    <p class="ui-label"><a class="touch" href="{{ "archives/" | relURL }}">Keep reading: the archives, back to {{ site.Params.bump_first_year | default 1997 }}</a></p>
+  </footer>
+</article>
+{{- end -}}

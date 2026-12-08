@@ -1,0 +1,9 @@
+{{- $p := site.Params -}}
+{{- if or $p.bump_reading $p.bump_notebook $p.bump_listening -}}
+<section class="sidebar__section" aria-labelledby="sb-currently">
+  <h2 class="display sidebar__heading" id="sb-currently">Currently</h2>
+  {{ with $p.bump_reading }}<p><span class="sidebar__label">Reading</span> {{ . | markdownify }}</p>{{ end }}
+  {{ with $p.bump_notebook }}<p><span class="sidebar__label">Notebook</span> {{ . | markdownify }}</p>{{ end }}
+  {{ with $p.bump_listening }}<p><span class="sidebar__label">Listening</span> {{ . | markdownify }}</p>{{ end }}
+</section>
+{{- end -}}

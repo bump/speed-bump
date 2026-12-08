@@ -1,0 +1,7 @@
+{{- /* Area A. Titled post in a list: date badge, big title, body (or summary if the post has a <!--more--> break). */ -}}
+<article class="h-entry post post--titled">
+  {{ partial "post/meta.html" (dict "page" .) }}
+  <h2 class="display post__title p-name"><a class="u-url" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{ partial "post/body.html" . }}
+  <a class="post__permalink ui-label" href="{{ .RelPermalink }}">{{ if strings.Contains .RawContent "<!--more-->" }}Continue reading<span class="visually-hidden">: {{ .Title }}</span>{{ else }}Permalink<span class="visually-hidden">: {{ .Title }}</span>{{ end }}</a>
+</article>

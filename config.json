@@ -1,0 +1,100 @@
+{
+  "params": {
+    "bump_wordmark": "Bump",
+    "bump_tagline": "sporadic commentary in 3000 words or less...",
+    "bump_about": "**bump.net** — personal site of someone who has been putting words on the internet since 1997. Books, notebooks, links, and occasional thoughts.",
+    "bump_since": "",
+    "bump_first_year": 1997,
+    "bump_reading": "Book 81 of 100",
+    "bump_notebook": "Midori B6 Slim Grid",
+    "bump_listening": "CZARFACE: Mad Technology",
+    "bump_link_box": [
+      {
+        "name": "Kottke",
+        "url": "https://kottke.org"
+      },
+      {
+        "name": "Daring Fireball",
+        "url": "https://daringfireball.net"
+      },
+      {
+        "name": "Waxy.org",
+        "url": "https://waxy.org"
+      },
+      {
+        "name": "The Pen Addict",
+        "url": "https://www.penaddict.com"
+      },
+      {
+        "name": "Om Malik",
+        "url": "https://om.co"
+      },
+      {
+        "name": "Zeldman",
+        "url": "https://zeldman.com"
+      },
+      {
+        "name": "Rands",
+        "url": "https://randsinrepose.com"
+      },
+      {
+        "name": "Scripting News",
+        "url": "http://scripting.com"
+      },
+      {
+        "name": "Gentleman Stationer",
+        "url": "https://www.gentlemanstationer.com"
+      },
+      {
+        "name": "A Whole Lotta Nothing",
+        "url": "https://a.wholelottanothing.org"
+      },
+      {
+        "name": "Micro.blog",
+        "url": "https://micro.blog"
+      }
+    ],
+    "bump_picture_box": {
+      "src": "https://cdn.uploads.micro.blog/554/2026/homebase.png",
+      "alt": "Recent photo",
+      "caption": "",
+      "link": ""
+    },
+    "bump_copyright": "Bump Dot Net For the People",
+    "bump_holiday": "auto",
+    "bump_nav": [
+      {
+        "name": "Home",
+        "url": "/"
+      },
+      {
+        "name": "Archives",
+        "url": "/archives/"
+      },
+      {
+        "name": "About",
+        "url": "/about/"
+      },
+      {
+        "name": "RSS",
+        "url": "/feed.xml"
+      }
+    ],
+    "bump_indieweb_links": true,
+    "bump_easter_egg": true
+  },
+  "outputs": {
+    "home": [
+      "HTML",
+      "RSS",
+      "JSON",
+      "RSD",
+      "ArchiveHTML",
+      "ArchiveJSON",
+      "PhotosHTML",
+      "PhotosJSON",
+      "PodcastXML",
+      "PodcastJSON"
+    ]
+  }
+}

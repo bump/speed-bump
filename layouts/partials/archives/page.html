@@ -1,0 +1,32 @@
+{{- /*
+  Area B. Every post on one page, at Micro.blog's own /archive/ (ArchiveHTML).
+  Years newest first, months January to December inside each year.
+  Anchors: #y2026 per year, #december-2026 per month (same as the year pages),
+  so the /archives/ hub can fall back to this page when no /archives/YYYY/ pages exist.
+*/ -}}
+{{- $d := partialCached "archives/data.html" . "bump-archives" -}}
+<section class="page arc-all">
+  <p class="ui-label arc-crumb"><a class="touch" href="{{ "archives/" | relURL }}">Archives</a> <span aria-hidden="true">/</span> Everything</p>
+  <h1 class="display page-title">Every post</h1>
+  {{- with $d.posts }}
+  <p class="page__intro">{{ lang.FormatNumber 0 (len .) }} posts, {{ $d.last }} back to {{ $d.first }}, on one long page.</p>
+  <ul class="arc-chips" aria-label="Jump to a year">
+    {{- range $d.years }}<li><a class="arc-chip" href="#y{{ .Key }}">{{ .Key }} <span class="arc-chip__count">{{ len .Pages }}</span></a></li>{{ end }}
+  </ul>
+  {{- else }}
+  <p class="page__intro">Nothing here yet.</p>
+  {{- end }}
+</section>
+{{- range $d.years }}
+{{- $y := .Key }}
+<hr class="stripe-divider" aria-hidden="true">
+<section class="arc-all__year" aria-labelledby="y{{ $y }}">
+  <h2 class="display arc-all__title" id="y{{ $y }}">{{ $y }} <span class="arc-month__count">{{ len .Pages }}</span></h2>
+  {{- range .Pages.GroupByDate "January" "asc" }}
+  <section class="arc-month" aria-labelledby="{{ lower .Key }}-{{ $y }}">
+    <h3 class="ui-label arc-all__month" id="{{ lower .Key }}-{{ $y }}">{{ .Key }}</h3>
+    {{ partial "archives/list.html" .Pages.ByDate }}
+  </section>
+  {{- end }}
+</section>
+{{- end }}

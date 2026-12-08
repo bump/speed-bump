@@ -1,0 +1,13 @@
+{{- /* Area B. /categories/: every topic with its post count, in a two-column grid. */ -}}
+{{ define "main" }}
+<section class="page arc-term">
+  <p class="ui-label arc-crumb"><a class="touch" href="{{ "archives/" | relURL }}">Archives</a> <span aria-hidden="true">/</span> Topics</p>
+  <h1 class="display page-title">{{ .Title | default "Topics" }}</h1>
+  {{- with .Data.Terms }}
+  <p class="page__intro">{{ len . }} {{ cond (eq (len .) 1) "topic" "topics" }}.</p>
+  {{ partial "archives/categories.html" . }}
+  {{- else }}
+  <p class="page__intro">No topics yet. Browse <a href="{{ "archives/" | relURL }}">the archives by year</a> instead.</p>
+  {{- end }}
+</section>
+{{ end }}

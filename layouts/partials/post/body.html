@@ -1,0 +1,6 @@
+{{- /* Area A. Full content, or the summary when the author used <!--more-->. Markup tidied by post/content.html. */ -}}
+{{- $html := .Content -}}
+{{- if strings.Contains .RawContent "<!--more-->" }}{{ $html = .Summary }}{{ end -}}
+<div class="prose post-content e-content">
+  {{ partial "post/content.html" (string $html) | safeHTML }}
+</div>

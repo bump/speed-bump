@@ -1,0 +1,12 @@
+{{- /*
+  THE MARK. Identity lives here and in static/css/tokens.css only.
+  Usage: {{ partial "logo.html" (dict "class" "masthead__logo" "label" "") }}
+  An empty label makes it decorative (aria-hidden); otherwise it becomes role="img".
+  Colours come from --logo-sign / --logo-line in tokens.css.
+*/ -}}
+{{- $class := .class | default "" -}}
+{{- $label := .label | default "" -}}
+<svg class="{{ $class }}" viewBox="0 0 100 100" {{ if $label }}role="img" aria-label="{{ $label }}"{{ else }}aria-hidden="true" focusable="false"{{ end }}>
+  <rect x="15" y="15" width="70" height="70" rx="7" transform="rotate(45 50 50)" style="fill: var(--logo-sign); stroke: var(--logo-line)" stroke-width="4"/>
+  <path d="M24 60 H35 C42 60 43 40 50 40 C57 40 58 60 65 60 H76" fill="none" style="stroke: var(--logo-line)" stroke-width="8" stroke-linecap="round"/>
+</svg>

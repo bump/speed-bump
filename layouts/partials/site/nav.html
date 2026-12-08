@@ -1,0 +1,16 @@
+{{- /* Area C. Primary nav (params.bump_nav) + dark-mode toggle.
+     dict: page, active (path of the item to mark aria-current). */ -}}
+{{- $current := .active -}}
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap site-nav__inner">
+    <ul class="site-nav__list">
+      {{ range site.Params.bump_nav }}
+        {{ $url := .url | relURL }}
+        {{ $active := or (eq $url $current) (and (ne .url "/") (hasPrefix $current $url)) }}
+        <li><a class="site-nav__link" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .name }}</a></li>
+      {{ end }}
+    </ul>
+    {{- /* Label/text are updated by js/theme-toggle.js; hidden until JS runs. */}}
+    <button type="button" class="theme-toggle" data-theme-toggle hidden aria-label="Switch to dark mode">Dark</button>
+  </div>
+</nav>

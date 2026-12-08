@@ -1,0 +1,23 @@
+{{- /* params.bump_picture_box.src wins; otherwise the newest post with a "photos" param (Micro.blog sets it on photo posts). */ -}}
+{{- $pb := site.Params.bump_picture_box | default dict -}}
+{{- $src := $pb.src -}}
+{{- $alt := $pb.alt | default "" -}}
+{{- $caption := $pb.caption -}}
+{{- $link := $pb.link -}}
+{{- if not $src -}}
+  {{- range first 1 (where (where site.RegularPages "Type" "post") "Params.photos" "!=" nil) -}}
+    {{- $src = index .Params.photos 0 -}}
+    {{- $alt = .Params.photo_alt | default (.Title | default "Latest photo") -}}
+    {{- $link = .RelPermalink -}}
+    {{- $caption = .Date.Format "January 2, 2006" -}}
+  {{- end -}}
+{{- end -}}
+{{- with $src -}}
+<section class="sidebar__section" aria-labelledby="sb-picture">
+  <h2 class="display sidebar__heading" id="sb-picture">Picture Box</h2>
+  <figure class="sidebar__picture">
+    {{ if $link }}<a href="{{ $link }}">{{ end }}<img src="{{ . }}" alt="{{ $alt }}" loading="lazy">{{ if $link }}</a>{{ end }}
+    {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+</section>
+{{- end -}}

@@ -1,0 +1,7 @@
+{{- /* Area A. Short text naming a post in a link: its title, else the start of its text, else its date. */ -}}
+{{- with .Title -}}
+  {{ . }}
+{{- else -}}
+  {{- $text := .Summary | plainify | htmlUnescape | trim " \n\t" -}}
+  {{- with $text }}{{ . | truncate 70 }}{{ else }}{{ $.Date.Format "January 2, 2006" }}{{ end -}}
+{{- end -}}

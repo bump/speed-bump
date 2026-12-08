@@ -1,0 +1,10 @@
+{{- /*
+  Area B. URL for one year's archive. Context: dict "year" (string or int).
+  /archives/YYYY/ when a year page exists, else the year's section on the
+  full listing at /archive/#yYYYY. Area C may call this from the sidebar.
+*/ -}}
+{{- $d := partialCached "archives/data.html" . "bump-archives" -}}
+{{- $y := string .year -}}
+{{- $href := "" -}}
+{{- with index $d.yearPages $y }}{{ $href = . }}{{ else }}{{ $href = printf "%s#y%s" ("archive/" | relURL) $y }}{{ end -}}
+{{- return $href -}}

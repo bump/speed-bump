@@ -1,0 +1,263 @@
+/*
+ * Area C: masthead, nav, sidebar, footer.
+ * Templates: layouts/partials/site/*, layouts/partials/sidebar/*, static/js/theme-toggle.js
+ * Tokens only (see tokens.css).
+ */
+
+/* ---- Masthead ---- */
+.masthead { position: relative; background: var(--masthead-bg); color: var(--masthead-ink); }
+
+/* Holiday tree in the bottom-left corner, standing on the hazard stripe. */
+.masthead-tree { display: none; position: absolute; left: 16px; bottom: var(--stripe-hazard-height); pointer-events: none; }
+.masthead--holiday .masthead-tree { display: block; }
+.masthead-tree__star { fill: var(--bar-ink); stroke: var(--accent-ink); }
+/* Twinkling lights: each bulb dims and brightens on its own offset. */
+.masthead-tree circle, .bt-tree circle { animation: tree-twinkle 1.8s ease-in-out infinite; }
+.masthead-tree circle:nth-of-type(2), .bt-tree circle:nth-of-type(2) { animation-delay: -0.4s; animation-duration: 1.5s; }
+.masthead-tree circle:nth-of-type(3), .bt-tree circle:nth-of-type(3) { animation-delay: -0.9s; animation-duration: 2.1s; }
+.masthead-tree circle:nth-of-type(4), .bt-tree circle:nth-of-type(4) { animation-delay: -1.3s; animation-duration: 1.7s; }
+.masthead-tree circle:nth-of-type(5), .bt-tree circle:nth-of-type(5) { animation-delay: -0.6s; animation-duration: 2.4s; }
+.masthead-tree__star { animation: tree-star 3s ease-in-out infinite; }
+@keyframes tree-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes tree-star { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+@media (prefers-reduced-motion: reduce) {
+  .masthead-tree circle, .masthead-tree__star, .bt-tree circle { animation: none; }
+}
+/* Where the page gutter is too narrow for the tree, nudge the logo row right. */
+@media (min-width: 901px) and (max-width: 1340px) {
+  .masthead--holiday .masthead__inner { padding-left: 88px; }
+}
+/* On small screens there's no room beside the logo: give the tree its own
+   strip of yellow under the masthead text instead. */
+@media (max-width: 900px) {
+  .masthead--holiday .masthead__inner { padding-bottom: 96px; }
+}
+.masthead__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  padding-block: 36px 32px;
+}
+.masthead__logo { display: block; width: 120px; height: 120px; flex: none; }
+.masthead__text { display: flex; flex-direction: column; gap: 6px; flex: 1 1 360px; min-width: 0; }
+.masthead__title {
+  font-size: clamp(3.5rem, 13vw, 6.5rem);
+  line-height: 0.9;
+}
+.masthead__title a { text-decoration: none; }
+.masthead__title a:hover { text-decoration: underline; text-decoration-color: currentColor; }
+.masthead__tagline {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* ---- Nav ---- */
+.site-nav { background: var(--bar-bg); color: var(--bar-ink); }
+.site-nav__inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  padding-block: 6px;         /* breathing room between the nav row and the stripe / page */
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: var(--ui-tracking);
+  text-transform: var(--ui-case);
+}
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;            /* if the nav ever grows, the list wraps; the toggle stays on the first row */
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  text-decoration: none;
+}
+.site-nav__link:hover { text-decoration: underline; }
+.site-nav__link[aria-current="page"] { color: var(--bar-accent); }
+
+.theme-toggle {
+  flex: none;
+  position: relative;
+  align-self: center;
+  margin-left: auto;
+  white-space: nowrap;
+  min-height: 34px;
+  min-width: 44px;
+  padding: 0 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  border: var(--border-med) solid var(--bar-accent);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--bar-accent);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+/* Keeps a 44px tap target while the button itself looks smaller. */
+.theme-toggle::before { content: ""; position: absolute; inset: -5px 0; }
+.theme-toggle:hover { background: var(--bar-accent); color: var(--accent-ink); }
+
+/* ---- Sidebar ---- */
+.sidebar {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-ink);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.sidebar a { text-decoration-color: var(--sidebar-heading); }
+.sidebar__section { display: flex; flex-direction: column; gap: 8px; }
+.sidebar__heading { font-size: 1.125rem; color: var(--sidebar-heading); }
+.sidebar p { margin: 0; }
+.sidebar__label { color: var(--sidebar-muted); }
+.sidebar__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.sidebar__list a { display: inline-flex; align-items: center; min-height: 44px; }
+.sidebar__inline-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; column-gap: 4px; }
+.sidebar__inline-list a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.sidebar__picture { margin: 0; }
+.sidebar__picture img { display: block; width: 100%; border-radius: var(--radius-md); }
+.sidebar__picture figcaption { margin-top: 6px; color: var(--sidebar-muted); font-size: 0.9375rem; }
+
+/* ---- Footer ---- */
+.site-footer { background: var(--bar-bg); color: var(--bar-muted); }
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 20px 28px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+}
+.site-footer__inner p { margin: 0; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; color: var(--bar-ink); }
+.site-footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---- Footer road: dump truck (decorative, partials/site/footer-truck.html) ----
+   Fixed-height strip above the footer stripe, so nothing shifts and the truck
+   never overlaps footer text or links. Transforms only; the lane carries the
+   truck across, the body bounces over the bump, the wheels spin.
+   Colours: truck/bump from tokens. The tree needs colours the identity has no
+   tokens for; they read --holiday-* (proposed for tokens.css) with fallbacks. */
+.road {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  background: var(--bg);
+  contain: layout paint;
+  pointer-events: none;
+  user-select: none;
+}
+.road svg { display: block; max-width: none; }
+.road__bump { position: absolute; bottom: 0; left: calc(50% - 32px); width: 64px; height: 14px; }
+.road__lane {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: bt-drive 14s linear infinite;
+}
+.bt-truck { position: absolute; bottom: 0; left: -140px; }
+.bt-body {
+  width: 120px;
+  height: 96px;
+  transform-origin: 50% 100%;
+  animation: bt-bounce 14s linear infinite;
+}
+.bt-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bt-spin 0.6s linear infinite;
+}
+.bt-paint { fill: var(--accent); stroke: var(--accent-ink); }
+.bt-ink { fill: var(--accent-ink); }
+.bt-line { fill: none; stroke: var(--accent-ink); }
+.bt-hub { fill: none; stroke: var(--accent); }
+
+.bt-tree { display: none; }
+.bt-truck--holiday .bt-tree { display: inline; }
+.bt-tree__trunk { fill: var(--holiday-trunk); }
+.bt-tree__leaves { fill: var(--holiday-tree); stroke: var(--accent-ink); }
+.bt-tree__ball--1 { fill: var(--holiday-ornament); }
+.bt-tree__ball--2 { fill: var(--bar-ink); }
+.bt-tree__ball--3 { fill: var(--accent); }
+.bt-tree__ball--4 { fill: var(--holiday-ornament-alt); }
+
+/* Lane width = road width, so 100% + 140px takes the truck from fully off-left
+   to fully off-right. The bounce peaks at 51%, when the truck is over the bump. */
+@keyframes bt-drive {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% + 140px)); }
+}
+@keyframes bt-bounce {
+  0%, 48%, 57%, 100% { transform: translateY(0) rotate(0); }
+  51% { transform: translateY(-14px) rotate(-5deg); }
+  54% { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes bt-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .road__lane, .bt-body, .bt-wheel { animation: none; transform: none; }
+  .bt-truck { left: 24px; }
+}
+
+@media (max-width: 600px) {
+  .masthead__inner { gap: 16px; padding-block: 24px; }
+  .masthead-tree { left: 16px; width: 40px; height: 55px; }
+  .masthead--holiday .masthead__inner { padding-bottom: 68px; }
+  .masthead__logo { width: 72px; height: 72px; }
+  .site-nav__inner { gap: 8px; font-size: 0.8125rem; letter-spacing: 0.06em; }
+  .site-nav__list { gap: 0; }
+  .site-nav__link { padding: 0 8px; min-width: 44px; justify-content: center; }
+  .site-nav__list li:first-child .site-nav__link { padding-left: 0; justify-content: flex-start; }
+  .theme-toggle { padding: 0 10px; font-size: 0.6875rem; }
+  .sidebar { padding: 24px 20px; }
+}
+
+/* ---- Blinking cursor after the About blurb (homage to the 2003 theme) ---- */
+.bump-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: var(--sidebar-heading);
+  animation: bump-blink 1s step-end infinite;
+}
+@keyframes bump-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bump-cursor { animation: none; } }
+
+/* ---- 2003 mode toast (js/era-2003.js) ---- */
+.era-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,22 @@
+{{- /* Area A. A single blog post (titled or untitled). */ -}}
+{{ define "main" }}
+<article class="h-entry post-single">
+  {{ partial "post/meta.html" (dict "page" . "time" true) }}
+  {{ with .Title }}<h1 class="display post-single__title p-name">{{ . }}</h1>
+  {{- else }}<h1 class="visually-hidden">Short post from {{ .Date.Format "January 2, 2006" }}</h1>{{ end }}
+  <a class="u-url visually-hidden" href="{{ .Permalink }}" tabindex="-1" aria-hidden="true">Permalink</a>
+  <div class="prose post-content e-content">
+    {{ partial "post/content.html" (string .Content) | safeHTML }}
+  </div>
+  {{- $cats := partial "post/categories.html" . -}}
+  {{ if or (trim $cats " \n") site.Params.include_conversation }}
+  <footer class="post-single__footer">
+    {{ $cats }}
+    {{ if site.Params.include_conversation }}
+      <script src="https://micro.blog/conversation.js?url={{ .Permalink }}"></script>
+    {{ end }}
+  </footer>
+  {{ end }}
+</article>
+{{ partial "post/neighbours.html" . }}
+{{ end }}
