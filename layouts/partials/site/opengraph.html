@@ -9,6 +9,7 @@
 {{- if .IsHome }}{{ $title = site.Title }}
 {{- else if and $isPost (not $title) }}{{ $title = printf "%s · %s" (site.Params.bump_wordmark | default site.Title) (.Date.Format "2 January 2006") }}
 {{- else if not $title }}{{ $title = site.Title }}{{ end -}}
+{{- $title = $title | replaceRE `^\s+|\s+$` "" -}}
 {{- $desc := site.Params.bump_tagline -}}
 {{- if not .IsHome }}{{ with (.Summary | plainify | htmlUnescape | replaceRE `^\s+|\s+$` "" | replaceRE `\s+` " " | truncate 200) }}{{ $desc = . }}{{ end }}{{ end -}}
 {{- $img := "images/share.png" | absURL -}}
@@ -22,7 +23,7 @@
     {{- end -}}
   {{- end -}}
 {{- end }}
-  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:site_name" content="{{ site.Title | replaceRE `^\s+|\s+$` "" }}">
   <meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:title" content="{{ $title }}">

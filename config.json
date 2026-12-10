@@ -26,10 +26,6 @@
         "url": "https://www.penaddict.com"
       },
       {
-        "name": "Om Malik",
-        "url": "https://om.co"
-      },
-      {
         "name": "Zeldman",
         "url": "https://zeldman.com"
       },
@@ -52,6 +48,10 @@
       {
         "name": "Micro.blog",
         "url": "https://micro.blog"
+      },
+      {
+        "name": "Camworld",
+        "url": "https://camworld.org"
       }
     ],
     "bump_picture_box": {
